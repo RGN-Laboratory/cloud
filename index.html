@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080808" />
+
+    <title>RGN Cloud | RGN Laboratory</title>
+    <link rel="icon" href="logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=Orbitron:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --background: #080808;
+        --surface: #111111;
+        --surface-light: #1a1a1a;
+        --text: #f4f4f4;
+        --muted: #a5a5a5;
+        --line: rgba(255, 255, 255, 0.16);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        min-width: 320px;
+        overflow-x: hidden;
+        background: var(--background);
+        color: var(--text);
+        font-family: "Chakra Petch", sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+      }
+
+      h1,
+      h2,
+      h3,
+      .brand {
+        font-family: "Orbitron", sans-serif;
+        line-height: 1.15;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      p {
+        color: var(--muted);
+      }
+
+      :focus-visible {
+        outline: 2px solid #ffffff;
+        outline-offset: 4px;
+      }
+
+      #background {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+      }
+
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 72px;
+        padding: 10px 5vw;
+        border-bottom: 1px solid var(--line);
+        background: rgba(8, 8, 8, 0.88);
+        backdrop-filter: blur(14px);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.9rem;
+      }
+
+      .brand img {
+        width: 48px;
+        height: 48px;
+        object-fit: contain;
+      }
+
+      .nav-link {
+        color: #d4d4d4;
+        font-size: 0.86rem;
+        transition: color 180ms ease;
+      }
+
+      .nav-link:hover {
+        color: #ffffff;
+      }
+
+      .hero {
+        min-height: calc(100vh - 72px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 56px 5vw;
+        text-align: center;
+        perspective: 900px;
+      }
+
+      .hero-logo {
+        width: min(420px, 78vw);
+        max-height: 48vh;
+        object-fit: contain;
+        filter: drop-shadow(0 24px 30px rgba(255, 255, 255, 0.08));
+        animation: float 7s ease-in-out infinite;
+        will-change: transform;
+      }
+
+      h1 {
+        margin: 20px 0 10px;
+        font-size: clamp(2.3rem, 7vw, 4.8rem);
+        text-shadow: 0 0 28px rgba(255, 255, 255, 0.38);
+      }
+
+      .hero-copy {
+        max-width: 620px;
+      }
+
+      .btn {
+        display: inline-block;
+        margin-top: 22px;
+        padding: 12px 22px;
+        border: 1px solid #888888;
+        background: var(--background);
+        color: var(--text);
+        font-family: "Orbitron", sans-serif;
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+        clip-path: polygon(
+          10px 0,
+          100% 0,
+          100% calc(100% - 10px),
+          calc(100% - 10px) 100%,
+          0 100%,
+          0 10px
+        );
+        transition:
+          background 220ms ease,
+          color 220ms ease,
+          transform 220ms ease;
+      }
+
+      .btn:hover {
+        background: #ffffff;
+        color: #000000;
+        transform: translateY(-2px);
+      }
+
+      .btn.secondary {
+        background: transparent;
+      }
+
+      .section {
+        max-width: 1150px;
+        margin: auto;
+        padding: 80px 5vw;
+      }
+
+      h2 {
+        margin-bottom: 26px;
+        font-size: clamp(1.5rem, 4vw, 2.4rem);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 18px;
+      }
+
+      .card {
+        min-height: 180px;
+        padding: 30px 26px;
+        border-top: 2px solid #dddddd;
+        background: linear-gradient(160deg, #181818, rgba(11, 11, 11, 0.94));
+        clip-path: polygon(
+          0 0,
+          calc(100% - 26px) 0,
+          100% 26px,
+          100% 100%,
+          26px 100%,
+          0 calc(100% - 26px)
+        );
+        transition:
+          transform 260ms ease,
+          background 260ms ease;
+      }
+
+      .card:hover {
+        transform: translateY(-8px);
+        background: #222222;
+      }
+
+      h3 {
+        margin-bottom: 10px;
+        font-size: 1rem;
+      }
+
+      .cluster-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .cluster-controls .btn {
+        margin-top: 20px;
+      }
+
+      .nodes {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin-top: 24px;
+      }
+
+      .node {
+        min-height: 150px;
+        padding: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        background: rgba(0, 0, 0, 0.78);
+      }
+
+      .node.down {
+        border-style: dashed;
+        opacity: 0.42;
+      }
+
+      .pods {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      .pod {
+        width: 28px;
+        height: 32px;
+        background: linear-gradient(150deg, #ffffff, #777777);
+        clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+        animation: pop 400ms ease-out;
+      }
+
+      #log {
+        min-height: 28px;
+        margin-top: 16px;
+      }
+
+      .footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 36px 5vw;
+        border-top: 1px solid var(--line);
+        color: #999999;
+      }
+
+      @keyframes float {
+        50% {
+          transform: translateY(-18px);
+          filter: drop-shadow(0 26px 30px rgba(255, 255, 255, 0.16));
+        }
+      }
+
+      @keyframes pop {
+        from {
+          transform: scale(0);
+        }
+      }
+
+      @media (max-width: 600px) {
+        .nav {
+          min-height: 64px;
+        }
+
+        .brand img {
+          width: 40px;
+          height: 40px;
+        }
+
+        .nav-link {
+          display: none;
+        }
+
+        .hero {
+          min-height: calc(100vh - 64px);
+          padding-block: 40px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <canvas id="background" aria-hidden="true"></canvas>
+
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="RGN Cloud home">
+        <img src="logo.png" alt="" />
+        <span>RGN Cloud</span>
+      </a>
+      <a class="nav-link" href="https://rgnlabs.in">RGN Laboratory</a>
+    </nav>
+
+    <header class="hero" id="top">
+      <img class="hero-logo" id="logo" src="logo.png" alt="RGN Cloud emblem" />
+      <h1>RGN Cloud</h1>
+      <p class="hero-copy">
+        Computing infrastructure, deployment and distributed systems.
+      </p>
+      <a class="btn" href="#cluster">Try the cluster demo</a>
+    </header>
+
+    <main>
+      <section class="section">
+        <h2>Areas of work</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Cloud computing</h3>
+            <p>Compute, networking and services that can grow with demand.</p>
+          </article>
+          <article class="card">
+            <h3>DevOps and CI/CD</h3>
+            <p>Automated build, test and release pipelines.</p>
+          </article>
+          <article class="card">
+            <h3>Containers and Kubernetes</h3>
+            <p>
+              Package applications once and orchestrate them across machines.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Distributed systems</h3>
+            <p>Services that coordinate across nodes and tolerate failure.</p>
+          </article>
+          <article class="card">
+            <h3>Virtualization</h3>
+            <p>Isolated virtual machines sharing physical hardware.</p>
+          </article>
+          <article class="card">
+            <h3>Servers and monitoring</h3>
+            <p>Metrics, logs and alerts to keep infrastructure healthy.</p>
+          </article>
+          <article class="card">
+            <h3>Storage and automation</h3>
+            <p>Durable storage and infrastructure defined as code.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="cluster">
+        <h2>Cluster demo</h2>
+        <p>
+          A browser simulation, not live infrastructure. Deploy containers, then
+          take a node offline and watch them move.
+        </p>
+
+        <div class="cluster-controls">
+          <button class="btn" id="add" type="button">Deploy container</button>
+          <button class="btn secondary" id="fail" type="button">
+            Fail a node
+          </button>
+        </div>
+
+        <div class="nodes"></div>
+        <p id="log" role="status">All nodes healthy.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>&copy; 2026 RGN Laboratory. All rights reserved.</span>
+      <a href="https://github.com/RGN-Laboratory">GitHub</a>
+    </footer>
+
+    <script>
+      const select = (selector) => document.querySelector(selector);
+      const nodes = [{ pods: 2 }, { pods: 2 }, { pods: 1 }];
+
+      function getLeastLoadedNode() {
+        return nodes
+          .filter((node) => !node.down)
+          .sort((a, b) => a.pods - b.pods)[0];
+      }
+
+      function render(message) {
+        select(".nodes").innerHTML = nodes
+          .map(
+            (node, index) => `
+          <div class="node${node.down ? " down" : ""}">
+            <h3>Node ${index + 1}</h3>
+            <p>${node.down ? "Offline" : `${node.pods} running`}</p>
+            <div class="pods">
+              ${'<i class="pod"></i>'.repeat(node.pods)}
+            </div>
+          </div>
+        `,
+          )
+          .join("");
+
+        if (message) {
+          select("#log").textContent = message;
+        }
+      }
+
+      select("#add").addEventListener("click", () => {
+        const totalPods = nodes.reduce((sum, node) => sum + node.pods, 0);
+
+        if (totalPods >= 18) {
+          render("Demo cluster is full.");
+          return;
+        }
+
+        const node = getLeastLoadedNode();
+        node.pods += 1;
+
+        const nodeNumber = nodes.indexOf(node) + 1;
+        render(`Container deployed to Node ${nodeNumber}.`);
+      });
+
+      select("#fail").addEventListener("click", () => {
+        const restoredNode = nodes.find((node) => node.down);
+
+        if (restoredNode) {
+          restoredNode.down = false;
+          select("#fail").textContent = "Fail a node";
+          render("Node restored.");
+          return;
+        }
+
+        const failedNode = [...nodes].sort((a, b) => b.pods - a.pods)[0];
+        const rescheduledPods = failedNode.pods;
+        failedNode.down = true;
+        failedNode.pods = 0;
+
+        let remaining = rescheduledPods;
+        while (remaining > 0) {
+          getLeastLoadedNode().pods += 1;
+          remaining -= 1;
+        }
+
+        const nodeNumber = nodes.indexOf(failedNode) + 1;
+        select("#fail").textContent = "Restore node";
+        render(
+          `Node ${nodeNumber} failed. ${rescheduledPods} containers rescheduled.`,
+        );
+      });
+
+      render();
+
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      const canvas = select("#background");
+      const context = canvas.getContext("2d");
+      const points = Array.from({ length: 36 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        z: 0.3 + Math.random(),
+      }));
+
+      let width;
+      let height;
+      let pointerX = 0;
+
+      function draw(timestamp) {
+        context.clearRect(0, 0, width, height);
+
+        for (const point of points) {
+          const radius = point.z * 18;
+          const x = point.x * width + pointerX * point.z * 50;
+          const y =
+            ((point.y * height -
+              timestamp * point.z * 0.015 -
+              window.scrollY * point.z * 0.35) %
+              (height + 80)) +
+            height +
+            80;
+          const adjustedY =
+            (((y % (height + 80)) + height + 80) % (height + 80)) - 40;
+
+          context.strokeStyle = `rgba(255, 255, 255, ${point.z * 0.14})`;
+          context.beginPath();
+
+          for (let index = 0; index < 7; index += 1) {
+            const angle = Math.PI / 6 + (index * Math.PI) / 3;
+            context.lineTo(
+              x + radius * Math.cos(angle),
+              adjustedY + radius * Math.sin(angle),
+            );
+          }
+
+          for (const index of [1, 5, 9]) {
+            context.moveTo(x, adjustedY);
+            context.lineTo(
+              x + radius * Math.cos((index * Math.PI) / 6),
+              adjustedY + radius * Math.sin((index * Math.PI) / 6),
+            );
+          }
+
+          context.stroke();
+        }
+
+        if (!reduceMotion) {
+          requestAnimationFrame(draw);
+        }
+      }
+
+      function resizeCanvas() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+
+        if (reduceMotion) {
+          draw(0);
+        }
+      }
+
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      if (!reduceMotion) {
+        requestAnimationFrame(draw);
+
+        window.addEventListener("pointermove", (event) => {
+          pointerX = event.clientX / width - 0.5;
+          const pointerY = event.clientY / height - 0.5;
+          select("#logo").style.transform =
+            `rotateY(${pointerX * 24}deg) rotateX(${-pointerY * 24}deg)`;
+        });
+      }
+    </script>
+  </body>
+</html>
